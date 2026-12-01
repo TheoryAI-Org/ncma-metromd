@@ -4,7 +4,8 @@
  *
  * Only observances happening today are shown: a month-long or multi-day one
  * from `start` to `end`, a single-day one on that day (Eastern time). Nothing
- * upcoming or past is listed.
+ * upcoming or past is listed, except entries marked `pinned`, which stay up
+ * permanently.
  *
  * To show a poster, put the image in public/images/observances and add a
  * `poster` to that entry; without one, the observance shows as a dated card.
@@ -31,6 +32,8 @@ export interface Observance {
   message?: string;
   /** Optional button under the observance, e.g. to the Donate page. */
   action?: { label: string; href: string };
+  /** Keep this observance on the page permanently, regardless of its dates. */
+  pinned?: boolean;
 }
 
 export const observances: Observance[] = [
@@ -57,6 +60,8 @@ export const observances: Observance[] = [
     },
     message: "Support our $100,000 giving campaign. Invest in people. Create opportunity. Build our community.",
     action: { label: "Donate today", href: "/donate" },
+    // Kept up year-round as the chapter's giving campaign.
+    pinned: true,
   },
   { id: "hanukkah-2026", title: "Hanukkah", start: "2026-12-04", end: "2026-12-12", category: "Religious / Cultural", note: "Begins at sundown Dec 4" },
   { id: "pearl-harbor-remembrance-day-2026", title: "Pearl Harbor Remembrance Day", start: "2026-12-07", end: "2026-12-07", category: "Military" },
@@ -131,13 +136,14 @@ function todayEastern(now: Date) {
   return now.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
 }
 
-/** Observances happening today: posters first, then month-long, then by date. */
+/** Observances happening today, plus pinned ones: pinned first, then posters, then by date. */
 export function currentObservances(now: Date = new Date()): Observance[] {
   const today = todayEastern(now);
   return observances
-    .filter((o) => o.start <= today && today <= o.end)
+    .filter((o) => o.pinned || (o.start <= today && today <= o.end))
     .sort(
       (a, b) =>
+        Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) ||
         Number(Boolean(b.poster)) - Number(Boolean(a.poster)) ||
         b.end.localeCompare(a.end) ||
         a.title.localeCompare(b.title),
