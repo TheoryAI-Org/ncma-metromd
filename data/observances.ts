@@ -29,6 +29,8 @@ export interface Observance {
   };
   /** Optional short message from the chapter, shown with the observance. */
   message?: string;
+  /** Optional button under the observance, e.g. to the Donate page. */
+  action?: { label: string; href: string };
 }
 
 export const observances: Observance[] = [
@@ -41,7 +43,21 @@ export const observances: Observance[] = [
   { id: "thanksgiving-day-2026", title: "Thanksgiving Day", start: "2026-11-26", end: "2026-11-26", category: "Federal Holiday", federalHoliday: true },
   { id: "american-indian-heritage-day-2026", title: "American Indian Heritage Day", start: "2026-11-27", end: "2026-11-27", category: "Maryland State Holiday" },
   { id: "small-business-saturday-2026", title: "Small Business Saturday", start: "2026-11-28", end: "2026-11-28", category: "Business / GovCon" },
-  { id: "giving-tuesday-2026", title: "Giving Tuesday", start: "2026-12-01", end: "2026-12-01", category: "Business / GovCon" },
+  {
+    id: "giving-tuesday-2026",
+    title: "Giving Tuesday",
+    start: "2026-12-01",
+    end: "2026-12-01",
+    category: "Business / GovCon",
+    poster: {
+      image: "/images/observances/giving-tuesday-2026.webp",
+      width: 1333,
+      height: 2000,
+      alt: "NCMA Metro Maryland Giving Tuesday poster: Support our $100,000 giving campaign. Invest in people. Create opportunity. Build our community. Since our founding in 2024, NCMA MetroMD has grown into an energized, community-driven chapter uniting federal leaders, industry, small business, veterans and emerging professionals through learning, leadership and opportunity. Your donation will directly support professional development and education; career transition and mentoring programs; and student and young professional access to networking and training. December 1, this Giving Tuesday: donate today at ncmametromd.org/donate, or scan the QR code to donate via PayPal. Every gift, $50, $100, $500 or more, moves us closer to a future where the MetroMD chapter reflects the full potential and heart of our community.",
+    },
+    message: "Support our $100,000 giving campaign. Invest in people. Create opportunity. Build our community.",
+    action: { label: "Donate today", href: "/donate" },
+  },
   { id: "hanukkah-2026", title: "Hanukkah", start: "2026-12-04", end: "2026-12-12", category: "Religious / Cultural", note: "Begins at sundown Dec 4" },
   { id: "pearl-harbor-remembrance-day-2026", title: "Pearl Harbor Remembrance Day", start: "2026-12-07", end: "2026-12-07", category: "Military" },
   { id: "national-guard-birthday-2026", title: "National Guard Birthday", start: "2026-12-13", end: "2026-12-13", category: "Military" },
