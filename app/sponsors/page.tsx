@@ -86,14 +86,9 @@ export default function SponsorsPage() {
         <Link className="btn btn-primary btn-lg" href="/contact">
           Become a MetroMD Partner
         </Link>
-        <a
-          className="btn btn-secondary btn-lg"
-          href={DONATE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link className="btn btn-secondary btn-lg" href={DONATE_URL}>
           Donate Now
-        </a>
+        </Link>
       </div>
 
       <SponsorMarquee sponsors={sponsors} inPage />
