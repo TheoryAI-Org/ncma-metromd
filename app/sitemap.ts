@@ -14,6 +14,7 @@ const routes = [
   { path: "/presidents-letter", priority: 0.6 },
   { path: "/insights", priority: 0.5 },
   { path: "/highlight", priority: 0.5 },
+  { path: "/observances", priority: 0.5 },
   { path: "/contact", priority: 0.7 },
   { path: "/certs", priority: 0.6 },
 ];
