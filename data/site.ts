@@ -68,8 +68,9 @@ export interface NavItem {
  * The header carries exactly five links. Certifications and Advisory moved
  * to the footer; those pages stay reachable.
  *
- * Insights and Member Highlight are linked from the footer only: Insights
- * under President's Letter, Member Highlight above Member sign in.
+ * Insights, Observances & Holidays and Member Highlight are linked from the
+ * footer only: the first two at the end of Chapter, Member Highlight above
+ * Member sign in.
  *
  * "Board & Advisory" opens a dropdown, but the three entries are anchors on the
  * single /board page rather than separate routes.
@@ -107,6 +108,7 @@ export const footerGroups: { heading: string; links: FooterLink[] }[] = [
       { name: "Sponsors", href: "/sponsors" },
       { name: "President’s Letter", href: "/presidents-letter" },
       { name: "Insights", href: "/insights" },
+      { name: "Observances & Holidays", href: "/observances" },
     ],
   },
   {
