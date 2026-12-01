@@ -11,6 +11,7 @@ const routes = [
   { path: "/board", priority: 0.8 },
   { path: "/events", priority: 0.8 },
   { path: "/sponsors", priority: 0.7 },
+  { path: "/donate", priority: 0.6 },
   { path: "/presidents-letter", priority: 0.6 },
   { path: "/insights", priority: 0.5 },
   { path: "/highlight", priority: 0.5 },
