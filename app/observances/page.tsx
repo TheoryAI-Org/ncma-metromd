@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { PageHeader } from "@/components/shared/page-header";
 import { currentObservances, observanceDates, type Observance } from "@/data/observances";
 
@@ -31,6 +32,13 @@ function Details({ o, large }: { o: Observance; large?: boolean }) {
       </p>
       {o.message && (
         <p style={{ fontSize: 17, lineHeight: 1.6, margin: "6px 0 0", maxWidth: "60ch" }}>{o.message}</p>
+      )}
+      {o.action && (
+        <div style={{ marginTop: 10 }}>
+          <Link className="btn btn-primary btn-lg" href={o.action.href}>
+            {o.action.label}
+          </Link>
+        </div>
       )}
     </div>
   );
